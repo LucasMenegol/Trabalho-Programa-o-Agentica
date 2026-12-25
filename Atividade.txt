@@ -1,0 +1,275 @@
+================================================================================
+
+DIÁRIO DE ATIVIDADES DO REPOSITÓRIO
+
+Projeto: Assistente Técnico Offline RAG — AgroTrator TX-420
+
+Período: 16 de outubro a 24 de dezembro de 2026
+
+================================================================================
+
+
+
+[16 de outubro de 2026]
+
+- Definição do escopo do projeto: desenvolvimento de um assistente técnico
+
+  100% offline para consulta ao manual de manutenção do AgroTrator TX-420 em
+
+  cenários de campo sem conectividade estável.
+
+
+
+- Configuração do ambiente virtual Python (.venv) e definição das dependências
+
+  principais: pypdf, rank-bm25 e requests.
+
+- Inclusão do manual sintético em PDF (manual_agrotrator_tx420_sintetico.pdf)
+
+  como base de testes controlada.
+
+
+
+[18 de outubro de 2026]
+
+- Levantamento bibliográfico inicial sobre recuperação lexical (BM25Okapi) e
+
+  consulta ao repositório rank-bm25.
+
+- Implementação inicial da leitura de PDFs em src/assistenteoffline.py usando
+
+  pypdf (extraction_mode="layout") e particionamento em janelas deslizantes
+
+  (chunk_size=700, overlap=120).
+
+- Implementação da função de limpeza textual (_clean_page_layout) e primeiros
+
+  testes de indexação lexical dos chunks.
+
+
+
+[10 de novembro de 2026]
+
+- Consulta à documentação oficial da Ollama API e do pypdf para parametrização
+
+  do ambiente de inferência local e validação da extração de texto.
+
+- Instalação e validação do modelo compacto qwen2.5:1.5b via Ollama
+
+  (temperature=0.0, num_ctx=2048).
+
+- Integração da função ask_ollama com prompt restritivo proibindo estimativas
+
+  e exigindo citação de página.
+
+- Implementação do gate léxico em answer_question (top_k=3, min_score=1.5,
+
+  rel_score_ratio=0.70).
+
+
+
+[20 de novembro de 2026]
+
+- Criação do script de avaliação automatizada em lote (src/avaliar_bateria.py)
+
+  para execução da bateria Q01–Q10 (Q01–Q07 respondíveis e Q08–Q10 sem
+
+  resposta).
+
+- Padronização da saída auditável em registro/resultados_bateria.csv com os
+
+  campos: id, modelo, min_score, esperado, status_obtido, pagina_esperada,
+
+  paginas_recuperadas, tempo_s e resposta.
+
+- Primeiro teste unitário de abstenção (torque de aperto do cabeçote): mesmo
+
+  com score BM25 alto (4.057), o pipeline absteve com segurança em 2,46 s.
+
+
+
+[10 de dezembro de 2026]
+
+- Execução do Teste 1 (Baseline) com avaliar_bateria.py (qwen2.5:1.5b,
+
+  min_score=1.5).
+
+- Resultados do Teste 1: 10/10 no status esperado e 7/7 na cobertura de página,
+
+  porém Q02 puxou o valor de outra linha (55 Nm em vez de 410 Nm) e Q03
+
+  misturou a classe ISO 10.9 com o intervalo de reaperto (10 h de uso).
+
+- Início da auditoria qualitativa das respostas geradas pelo modelo.
+
+
+
+[11 de dezembro de 2026]
+
+- Implementação dos primeiros guardiões determinísticos (regex) em
+
+  assistenteoffline.py: _extract_torque_pairs, _has_ungrounded_torque e
+
+  _has_class_confused_as_torque.
+
+- Execução do Teste 2: cobertura mantida (7/7), mas Q01 e Q02 apresentaram
+
+  abstenções/erros e Q03 ainda deixou escapar a mistura "10.9 horas".
+
+- Identificação de que o filtro de grounding numérico não enxergava troca de
+
+  coluna/unidade quando o valor existia em outra célula do contexto.
+
+
+
+[15 de dezembro de 2026]
+
+- Refinamento do guardião de classe ISO para considerar termos temporais e de
+
+  manutenção (horas, uso, reaperto) junto a classes como 8.8 e 10.9.
+
+- Execução do Teste 3: Q03 passou a ser bloqueada com segurança (abstained em
+
+  2,16 s), mas Q01 continuou retornando "29,6 Nm" (valor em kgf·m colado como
+
+  Nm) e Q02 manteve "55 Nm".
+
+- Diagnóstico aprofundado do layout da página 2 comparando texto bruto (RAW) e
+
+  saída de _clean_page_layout.
+
+
+
+[16 de dezembro de 2026]
+
+- Confirmação da causa raiz no pré-processamento: _clean_page_layout colapsava
+
+  múltiplos espaços horizontais com re.sub(r"[ \t]+", " "), destruindo a
+
+  grade bidimensional da tabela de torques e esvaziando os pares
+
+  (valor, unidade) no extrator regex.
+
+- Adição do campo raw_text na estrutura Chunk para preservar o alinhamento
+
+  original vindo do pypdf.
+
+- Tentativa de normalização heurística de 2 linhas em
+
+  _normalize_torque_table_text (Teste 4).
+
+
+
+[18 de dezembro de 2026]
+
+- Depuração dos Erros 1 e 2 no Teste 4: a normalização heurística sem offsets
+
+  fixos desalinhou as colunas, gerando respostas idênticas e inválidas
+
+  ("5 Nm (290 kgf·m)") para Q01, Q02 e Q03, além de empurrar o lote para
+
+  abstenção na bateria completa.
+
+- Substituição da heurística por normalização posicional baseada em offsets de
+
+  coluna (_split_layout_columns + _normalize_torque_table_text).
+
+
+
+[20 de dezembro de 2026]
+
+- Inspeção direta do chunk normalizado da página 2 via comando Python em linha
+
+  de comando: validação de que os 5 registros da tabela ficaram alinhados sem
+
+  perda de colunas (290 Nm / 29,6 kgf·m, 410 Nm / 41,8 kgf·m, 24 Nm /
+
+  2,4 kgf·m, 55 Nm / 5,6 kgf·m e 10 Nm / 1,0 kgf·m).
+
+- Confirmação da separação correta entre Classe ISO (10.9) e Observação
+
+  (Reaperto após 10 h de uso).
+
+
+
+[21 de dezembro de 2026]
+
+- Execução do Teste 5 (bateria final pós-normalização posicional) com
+
+  qwen2.5:1.5b e min_score=1.5.
+
+- Auditoria do registro/resultados_bateria.csv:
+
+  * Q01 corrigida: "290 Nm (29,6 kgf·m)" (5,75 s).
+
+  * Q02 e Q03: falsas abstenções seguras (2,26 s e 2,63 s).
+
+  * Q04: parcial (14 L e 15W-40 CI-4 corretos, intervalo 500 h vs. 250 h).
+
+  * Q05, Q06 (com ruído leve de citação) e Q07: corretas.
+
+  * Q08–Q10: 0/3 falsos positivos em abstenção.
+
+- Consolidação das métricas comparativas entre Guardião regex e Normalização
+
+  posicional.
+
+
+
+[22 de dezembro de 2026]
+
+- Redação do artigo técnico no padrão SBC documentando a arquitetura, as
+
+  modificações iterativas (Testes 1 a 5), o diagnóstico de erros, os
+
+  resultados consolidados e as considerações finais.
+
+- Elaboração do parágrafo técnico da seção de Resultados e da seção de
+
+  Limitações e Ameaças à Validade (acoplamento de layout da p. 2, ruído de
+
+  top_k e porte compacto do qwen2.5:1.5b).
+
+
+
+[23 de dezembro de 2026]
+
+- Revisão e padronização das referências bibliográficas no formato SBC
+
+  (BROWN, 2022; OLLAMA, 2026; PYPDF MAINTAINERS, 2026; QWEN TEAM, 2025) e
+
+  geração das entradas BibTeX.
+
+- Remoção de links inconsistentes/quebrados herdados do modelo de referência
+
+  anterior.
+
+- Criação da apresentação de slides (12 slides em HTML) resumindo o problema,
+
+  o pipeline, a evolução dos testes, a auditoria Q01–Q10, o comparativo
+
+  segurança vs. acurácia factual e os trabalhos futuros.
+
+
+
+[24 de dezembro de 2026]
+
+- Criação da estrutura inicial do repositório (src/, src/dados_teste/ e
+
+  registro/).
+
+- Inclusão da referência oficial dos cenários de avaliação do trabalho final
+
+  de Programação Agêntica (BERNARDI, 2026 — IFSul) na lista SBC e no BibTeX.
+
+- Criação e revisão do README.md do repositório, incluindo correção do bloco
+
+  de código da árvore de pastas e formatação em Markdown das tabelas de
+
+  Resultados Consolidados e Auditoria por consulta (Teste 5).
+
+- Consolidação deste diário de atividades para registro histórico e prestação
+
+  de contas do projeto.
+
+================================================================================
