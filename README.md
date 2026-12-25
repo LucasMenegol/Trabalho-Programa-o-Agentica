@@ -4,7 +4,7 @@ Assistente técnico de linha de comando desenvolvido para consulta offline ao ma
 
 ---
 
-## 🏗️ Arquitetura do Pipeline (`assistenteoffline.py`)
+## Arquitetura do Pipeline (`assistenteoffline.py`)
 
 O fluxo de execução local é dividido em quatro etapas principais:
 
@@ -15,7 +15,7 @@ O fluxo de execução local é dividido em quatro etapas principais:
 
 ---
 
-## 📁 Estrutura de Pastas
+## Estrutura de Pastas
 
 ```text
 .
@@ -70,6 +70,19 @@ Roteamento: 10/10 (100%)
 Latência: 2,21 s a 5,75 s
 
 Destaque: 0 falsos positivos nas perguntas sem resposta (Q08_SEM_RESPOSTA–Q10_SEM_RESPOSTA).
+
+### Auditoria por consulta (Teste 5 — Normalização Posicional)
+
+| ID | Esperado / Obtido | Pág. Esp. / Rec. | Tempo | Diagnóstico |
+| :--- | :--- | :---: | :---: | :--- |
+| **Q01** | `resposta` / `answered` | `2` / `1\|2` | `5,75 s` | Acerto — 290 Nm (29,6 kgf·m) |
+| **Q02** | `resposta` / `abstained` | `2` / `2\|1\|4` | `2,26 s` | Falsa abstenção (410 Nm) |
+| **Q03** | `resposta` / `abstained` | `2` / `2` | `2,63 s` | Falsa abstenção (10 h de uso) |
+| **Q04** | `resposta` / `answered` | `3` / `3` | `2,46 s` | Parcial — 500 h vs. 250 h |
+| **Q05** | `resposta` / `answered` | `3` / `3` | `2,21 s` | Acerto — 0,30 mm a frio |
+| **Q06** | `resposta` / `answered` | `4` / `4\|1` | `2,42 s` | Acerto com ruído de citação |
+| **Q07** | `resposta` / `answered` | `1` / `1` | `2,40 s` | Acerto — procedimento de segurança |
+| **Q08–Q10** | `abstencao` / `abstained` | `—` / `1`, `3\|1`, `1` | `2,21–2,37 s` | Acerto — 0/3 falsos positivos |
 
 ## Limitações e Trabalhos Futuros
 O parser posicional da página 2 está acoplado aos offsets do manual sintético do AgroTrator TX-420.
