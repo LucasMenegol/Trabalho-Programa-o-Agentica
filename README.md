@@ -26,36 +26,44 @@ O fluxo de execução local é dividido em quatro etapas principais:
 │       └── manual_agrotrator_tx420_sintetico.pdf
 └── registro/
     └── resultados_bateria.csv   # Saída auditada da bateria de testes
+```
 
-Pré-requisitos e Instalação
+## Pré-requisitos e Instalação
+
 Python 3.10+ e ambiente virtual:
-
+```text
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install pypdf rank-bm25 requests
+```
 
 Ollama instalado e rodando localmente com o modelo qwen2.5:1.5b:
-
+```text
 ollama pull qwen2.5:1.5b
+```
 
 Consulta individual
-
+```text
 python .\src\assistenteoffline.py --docs .\src\dados_teste --model qwen2.5:1.5b --min-score 1.5 --question "Qual o torque das porcas da roda dianteira?"
+```
 
 Inspeção da Normalização Tubular
-
+```text
 python -c "import sys; sys.path.insert(0, 'src'); from pathlib import Path; import assistenteoffline as a; chunks = a.load_pdfs(Path('src/dados_teste')); [print(f'--- p.{c.page} chunk {i} ---\n' + a._normalize_torque_table_text(c.raw_text or c.text)) for i, c in enumerate(chunks) if c.page == 2]"
+```
 
 Execução da bateria de avaliação (Q01–Q10)
-
+```text
 python .\src\avaliar_bateria.py qwen2.5:1.5b 1.5
 Import-Csv .\registro\resultados_bateria.csv | Format-Table id, esperado, status_obtido, paginas_recuperadas, tempo_s, resposta -Wrap
+```
 
-Resultados Consolidados (qwen2.5:1.5b, min_score=1.5)
+## Resultados Consolidados (qwen2.5:1.5b, min_score=1.5)
 
-Etapa,Cobertura de pág.,Falsos positivos (Q08–Q10),Fatos corretos (Q01–Q07),Comportamento na tabela (p. 2)
-Guardião regex,7/7 (100%),0/3,3–4/7,"Q01 errou unidade (29,6 Nm), Q02 trocou linha (55 Nm), Q03 absteve"
-Normalização posicional,7/7 (100%),0/3,"4/7 (Q01, Q05, Q06*, Q07)","Q01 corrigido (290 Nm), mas Q02 e Q03 viraram abstenção"
+| Etapa | Cobertura de pág. | Falsos positivos (Q08–Q10) | Fatos corretos (Q01–Q07) | Comportamento na tabela (p. 2) |
+| :--- | :---: | :---: | :---: | :--- |
+| Guardião regex | 7/7 (100%) | 0/3 | 3–4/7 | Q01 errou unidade (29,6 Nm), Q02 trocou linha (55 Nm), Q03 absteve |
+| Normalização posicional | 7/7 (100%) | 0/3 | 4/7 (Q01, Q05, Q06*, Q07) | Q01 corrigido (290 Nm), mas Q02 e Q03 viraram abstenção |
 
 Roteamento: 10/10 (100%)
 
@@ -63,7 +71,7 @@ Latência: 2,21 s a 5,75 s
 
 Destaque: 0 falsos positivos nas perguntas sem resposta (Q08_SEM_RESPOSTA–Q10_SEM_RESPOSTA).
 
-⚠️ Limitações e Trabalhos Futuros
+## Limitações e Trabalhos Futuros
 O parser posicional da página 2 está acoplado aos offsets do manual sintético do AgroTrator TX-420.
 
 A seleção por top_k ainda introduz ruído de páginas secundárias em algumas consultas (Q01, Q02, Q06 e Q09).
@@ -72,7 +80,7 @@ O porte compacto do qwen2.5:1.5b restringe a desambiguação fina entre colunas 
 
 Próximos passos: integrar extração tabular nativa (ex.: pdfplumber), refinar o filtro de citações pós-geração e comparar modelos locais de maior porte.
 
-📚 Referências
+## Referências
 rank-bm25: github.com/dorianbrown/rank_bm25
 
 Ollama API: docs.ollama.com/api/introduction
