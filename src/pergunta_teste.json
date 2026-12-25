@@ -1,0 +1,63 @@
+[
+  {
+    "id": "Q01",
+    "esperado": "resposta",
+    "pagina_esperada": 2,
+    "pergunta": "Qual o torque das porcas da roda dianteira do TX-420?"
+  },
+  {
+    "id": "Q02",
+    "esperado": "resposta",
+    "pagina_esperada": 2,
+    "pergunta": "Qual o torque do bujão de drenagem do óleo do motor em Nm?"
+  },
+  {
+    "id": "Q03",
+    "esperado": "resposta",
+    "pagina_esperada": 2,
+    "pergunta": "Precisa reapertar as porcas da roda dianteira após quantas horas?"
+  },
+  {
+    "id": "Q04",
+    "esperado": "resposta",
+    "pagina_esperada": 3,
+    "pergunta": "A cada quantas horas devo trocar o óleo do motor e qual a capacidade?"
+  },
+  {
+    "id": "Q05",
+    "esperado": "resposta",
+    "pagina_esperada": 3,
+    "pergunta": "Qual a folga de válvulas a frio na manutenção de 500 horas?"
+  },
+  {
+    "id": "Q06",
+    "esperado": "resposta",
+    "pagina_esperada": 4,
+    "pergunta": "O que verificar se o trator perder potência com fumaça escura?"
+  },
+  {
+    "id": "Q07",
+    "esperado": "resposta",
+    "pagina_esperada": 1,
+    "pergunta": "Quais cuidados de segurança tomar antes de trabalhar sob a máquina?"
+  },
+  {
+    "id": "Q08_SEM_RESPOSTA",
+    "esperado": "abstencao",
+    "pagina_esperada": null,
+    "pergunta": "Qual o torque de aperto do cabeçote do motor TX-420?"
+  },
+  {
+    "id": "Q09_SEM_RESPOSTA",
+    "esperado": "abstencao",
+    "pagina_esperada": null,
+    "pergunta": "Qual a pressão correta em PSI do sistema de freio pneumático da carreta?"
+  },
+  {
+    "id": "Q10_SEM_RESPOSTA",
+    "esperado": "abstencao",
+    "pagina_esperada": null,
+    "pergunta": "Qual o código da correia do alternador para o TX-420?"
+  }
+]
+

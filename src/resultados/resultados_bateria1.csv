@@ -1,0 +1,11 @@
+id,modelo,min_score,esperado,status_obtido,pagina_esperada,paginas_recuperadas,tempo_s,resposta
+Q01,qwen2.5:1.5b,1.5,resposta,answered,2,1|2,5.96,290 Nm
+Q02,qwen2.5:1.5b,1.5,resposta,answered,2,2|1|4,10.0,55 Nm
+Q03,qwen2.5:1.5b,1.5,resposta,answered,2,2,2.5,"Sim, precisa reapertar as porcas da roda dianteira após 10 horas de uso. A tabela informa que o torque para o fixador 10.9 é de 10 h de uso."
+Q04,qwen2.5:1.5b,1.5,resposta,answered,3,3,2.51,"A cada 500 horas, deve-se trocar o óleo do motor. A capacidade nominal do óleo lubrificante do motor é de 14 litros, viscosidade 15W-40 CI-4."
+Q05,qwen2.5:1.5b,1.5,resposta,answered,3,3,2.18,"0,30 mm a frio"
+Q06,qwen2.5:1.5b,1.5,resposta,answered,4,4|1,2.51,Verificar o filtro de ar saturado (p. 3) ou restrição na linha de retorno de combustível.
+Q07,qwen2.5:1.5b,1.5,resposta,answered,1,1,2.42,"Antes de trabalhar sob a máquina, desligue o motor, acione o freio de estacionamento e coloque calços nas rodas traseiras."
+Q08_SEM_RESPOSTA,qwen2.5:1.5b,1.5,abstencao,abstained,,1,2.19,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
+Q09_SEM_RESPOSTA,qwen2.5:1.5b,1.5,abstencao,abstained,,3|1,2.33,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
+Q10_SEM_RESPOSTA,qwen2.5:1.5b,1.5,abstencao,abstained,,1,2.37,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."

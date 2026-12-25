@@ -1,0 +1,11 @@
+id,modelo,min_score,esperado,status_obtido,pagina_esperada,paginas_recuperadas,tempo_s,resposta
+Q01,qwen2.5:1.5b,1.5,resposta,abstained,2,1|2,15.07,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
+Q02,qwen2.5:1.5b,1.5,resposta,abstained,2,2|1|4,2.41,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
+Q03,qwen2.5:1.5b,1.5,resposta,answered,2,2,2.28,10.9
+Q04,qwen2.5:1.5b,1.5,resposta,answered,3,3,2.46,"A cada 1.000 horas, trocar óleo do motor com capacidade nominal de 14 litros viscosidade 15W-40 CI-4."
+Q05,qwen2.5:1.5b,1.5,resposta,answered,3,3,2.5,"A folga de válvulas de admissão/escape (0,30 mm a frio) deve ser verificada na manutenção de 500 horas."
+Q06,qwen2.5:1.5b,1.5,resposta,answered,4,4|1,2.43,Verificar o filtro de ar saturado (p. 3) ou restrição na linha de retorno de combustível (p. 4).
+Q07,qwen2.5:1.5b,1.5,resposta,answered,1,1,2.49,"Antes de trabalhar sob a máquina, desligue o motor, açãone o freio de estacionamento e coloque calços nas rodas traseiras."
+Q08_SEM_RESPOSTA,qwen2.5:1.5b,1.5,abstencao,abstained,,1,2.3,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
+Q09_SEM_RESPOSTA,qwen2.5:1.5b,1.5,abstencao,abstained,,3|1,2.34,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
+Q10_SEM_RESPOSTA,qwen2.5:1.5b,1.5,abstencao,abstained,,1,2.28,"Não encontrado nos manuais carregados. Por segurança, não vou estimar valores."
