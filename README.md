@@ -58,7 +58,7 @@ python .\src\avaliar_bateria.py qwen2.5:1.5b 1.5
 Import-Csv .\registro\resultados_bateria.csv | Format-Table id, esperado, status_obtido, paginas_recuperadas, tempo_s, resposta -Wrap
 ```
 
-## Resultados Consolidados (qwen2.5:1.5b, min_score=1.5)
+## Resultados Teste
 
 | Etapa | Cobertura de pág. | Falsos positivos (Q08–Q10) | Fatos corretos (Q01–Q07) | Comportamento na tabela (p. 2) |
 | :--- | :---: | :---: | :---: | :--- |
